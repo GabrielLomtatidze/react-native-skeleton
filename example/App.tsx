@@ -5,7 +5,7 @@ import {
   SkeletonCircle,
   SkeletonProvider,
   SkeletonText,
-} from '@your-username/react-native-skeleton';
+} from '@gabriellomtatidze/react-native-skeleton';
 
 export default function App() {
   const [loading, setLoading] = useState(true);
