@@ -1,4 +1,4 @@
-# @your-username/react-native-skeleton
+# @gabriellomtatidze/react-native-skeleton
 
 Skeleton loaders (pulse & shimmer) for React Native and Expo. No native code, no extra dependencies.
 
