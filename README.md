@@ -9,11 +9,13 @@ Skeleton loaders (pulse & shimmer) for React Native and Expo. No native code, no
 ## Usage
 
 ```tsx
-import { Skeleton, SkeletonCircle, SkeletonText } from '@gabriellomtatidze/react-native-skeleton';
+import { Skeleton, SkeletonCircle, SkeletonText, SkeletonCard, SkeletonList } from '@gabriellomtatidze/react-native-skeleton';
 
 <Skeleton width={200} height={20} />
 <SkeletonCircle size={48} />
 <SkeletonText lines={3} />
+<SkeletonCard avatar />            {/* image + avatar + text */}
+<SkeletonList count={5} />      {/* avatar + text rows */}
 
 <Skeleton height={180} loading={isLoading} animation="shimmer">
   <Content />
@@ -32,3 +34,18 @@ import { Skeleton, SkeletonCircle, SkeletonText } from '@gabriellomtatidze/react
 | loading | true |
 
 Wrap your app in `<SkeletonProvider>` to set `animation`, `color`, `highlightColor` and `duration` globally.
+
+## Ready-made components
+
+| Component | Props |
+|---|---|
+| `SkeletonCard` | `image` (true), `imageHeight` (140), `avatar` (false), `lines` (2) |
+| `SkeletonList` | `count` (3), `gap` (16), `renderItem(index)` |
+
+```tsx
+{isLoading ? <SkeletonList count={5} /> : <FlatList ... />}
+```
+
+## Notes
+- All skeletons with the same `animation` and `duration` animate in sync.
+- If the user enabled "Reduce Motion" in system settings, skeletons stay static.

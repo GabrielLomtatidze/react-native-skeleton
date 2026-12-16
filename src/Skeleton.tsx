@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   Animated,
-  Easing,
   StyleSheet,
   View,
   type DimensionValue,
@@ -9,7 +8,9 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import { getClock, releaseClock, retainClock } from './clock';
 import { useSkeletonConfig, type SkeletonConfig } from './theme';
+import { useReduceMotion } from './useReduceMotion';
 
 export type SkeletonProps = SkeletonConfig & {
   width?: DimensionValue;
@@ -33,30 +34,21 @@ export function Skeleton({
   children,
   ...config
 }: SkeletonProps) {
-  const { animation, color, highlightColor, duration } = useSkeletonConfig(config);
-  const progress = useRef(new Animated.Value(0)).current;
+  const settings = useSkeletonConfig(config);
+  const reduceMotion = useReduceMotion();
+  const { color, highlightColor, duration } = settings;
+  const animation = reduceMotion ? 'none' : settings.animation;
+
+  const clockType = animation === 'shimmer' ? 'shimmer' : 'pulse';
+  const progress = getClock(clockType, duration);
   const [layoutWidth, setLayoutWidth] = useState(0);
 
   useEffect(() => {
-    progress.setValue(0);
     if (!loading || animation === 'none') return;
-
-    const timing = (toValue: number, time: number) =>
-      Animated.timing(progress, {
-        toValue,
-        duration: time,
-        easing: Easing.inOut(Easing.ease),
-        useNativeDriver: true,
-      });
-
-    const loop = Animated.loop(
-      animation === 'pulse'
-        ? Animated.sequence([timing(1, duration / 2), timing(0, duration / 2)])
-        : timing(1, duration)
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [loading, animation, duration, progress]);
+    const clock = getClock(clockType, duration);
+    retainClock(clock, clockType, duration);
+    return () => releaseClock(clock);
+  }, [loading, animation, clockType, duration]);
 
   if (!loading) return <>{children}</>;
 
@@ -72,7 +64,7 @@ export function Skeleton({
       style={[
         { width, height, borderRadius: radius, backgroundColor: color, overflow: 'hidden' },
         animation === 'pulse' && {
-          opacity: progress.interpolate({ inputRange: [0, 1], outputRange: [1, 0.4] }),
+          opacity: progress.value.interpolate({ inputRange: [0, 1], outputRange: [1, 0.4] }),
         },
         style,
       ]}
@@ -85,7 +77,7 @@ export function Skeleton({
               width: bandWidth,
               transform: [
                 {
-                  translateX: progress.interpolate({
+                  translateX: progress.value.interpolate({
                     inputRange: [0, 1],
                     outputRange: [-bandWidth, layoutWidth],
                   }),
