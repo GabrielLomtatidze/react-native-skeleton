@@ -7,7 +7,7 @@ import {
   SkeletonList,
   SkeletonProvider,
   SkeletonText,
-} from 'react-native-skelly';
+} from '@gabriellomtatidze/react-native-skeleton';
 
 // The demo switches automatically: skeleton -> real content -> skeleton ...
 const LOADING_MS = 3000;

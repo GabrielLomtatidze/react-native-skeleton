@@ -1,5 +1,5 @@
 {
-  "name": "react-native-skelly",
+  "name": "@gabriellomtatidze/react-native-skeleton",
   "version": "0.2.0",
   "description": "Lightweight skeleton loaders (pulse & shimmer) for React Native and Expo",
   "main": "lib/index.js",
