@@ -1,5 +1,5 @@
 {
-  "name": "@gabriellomtatidze/react-native-skeleton",
+  "name": "react-native-skelly",
   "version": "0.2.0",
   "description": "Lightweight skeleton loaders (pulse & shimmer) for React Native and Expo",
   "main": "lib/index.js",
@@ -24,7 +24,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/your-username/react-native-skeleton.git"
+    "url": "git+https://github.com/GabrielLomtatidze/react-native-skeleton.git"
   },
   "publishConfig": {
     "access": "public"

@@ -1,19 +1,15 @@
-# @gabriellomtatidze/react-native-skeleton
+# react-native-skelly
 
 Skeleton loaders (pulse & shimmer) for React Native and Expo. No native code, no extra dependencies.
 
 ## Install
 
-    npm install @gabriellomtatidze/react-native-skeleton
+    npm install react-native-skelly
 
 ## Usage
 
 ```tsx
-<<<<<<< HEAD
-import { Skeleton, SkeletonCircle, SkeletonText, SkeletonCard, SkeletonList } from '@gabriellomtatidze/react-native-skeleton';
-=======
-import { Skeleton, SkeletonCircle, SkeletonText } from '@gabriellomtatidze/react-native-skeleton';
->>>>>>> 8402ae97b81f799463a5aeb234fecc5a156663f2
+import { Skeleton, SkeletonCircle, SkeletonText, SkeletonCard, SkeletonList } from 'react-native-skelly';
 
 <Skeleton width={200} height={20} />
 <SkeletonCircle size={48} />
